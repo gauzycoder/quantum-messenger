@@ -50,9 +50,3 @@ These figures describe an ideal simulation. The transmission count excludes enta
 The [protocol module](superdense_coding.py) implements the circuit and text conversion. The [Streamlit app](app.py) runs Qiskit in a [separate process](simulation_worker.py) to prevent crashes during repeated submissions.
 
 The [tests](test_messenger.py) check bit ordering, Unicode text and consecutive submissions. They also verify that reversing X and Z for `11` changes only the global phase, leaving measurement probabilities unchanged.
-
-## References and acknowledgements
-
-The project extends the Superdense Coding Protocol in the Quantum Computing Internship Handbook (Project 7) and adapts the [Qiskit Textbook example](https://github.com/Qiskit/textbook/blob/main/notebooks/ch-algorithms/superdense-coding.ipynb) to UTF-8 text.
-
-I manually tested the messenger and verified that decoded messages matched the original inputs. I used OpenAI Codex for assistance with coding, testing and documentation.
