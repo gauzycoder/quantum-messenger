@@ -1,5 +1,3 @@
-# I used OpenAI Codex for assistance with coding, testing and documentation.
-
 import unittest
 from superdense_coding import circuit, transmit
 
@@ -22,21 +20,21 @@ class Protocol(unittest.TestCase):
         self.assertRaises(ValueError, transmit, "")
 
     def test_gate_order(self):
-        """Compare the handbook and reference encoding orders up to global phase."""
+        """Compare both gate orders up to global phase."""
         from qiskit import QuantumCircuit
         from qiskit.quantum_info import Statevector
-        handbook = QuantumCircuit(2)
-        handbook.h(1)
-        handbook.cx(1, 0)
-        handbook.z(1)
-        handbook.x(1)
-        handbook.cx(1, 0)
-        handbook.h(1)
+        reversed_order = QuantumCircuit(2)
+        reversed_order.h(1)
+        reversed_order.cx(1, 0)
+        reversed_order.z(1)
+        reversed_order.x(1)
+        reversed_order.cx(1, 0)
+        reversed_order.h(1)
         actual = circuit("11").remove_final_measurements(inplace=False)
-        self.assertTrue(Statevector(actual).equiv(Statevector(handbook)))
+        self.assertTrue(Statevector(actual).equiv(Statevector(reversed_order)))
 
     def test_app(self):
-        """Exercise consecutive submissions and all four gate choices."""
+        """Exercise consecutive messages and all four gate choices."""
         from pathlib import Path
         from streamlit.testing.v1 import AppTest
         app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout=120)

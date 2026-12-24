@@ -3,5 +3,5 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 *.zip
-Submission-Review.md
+*-Review.md
 .streamlit/secrets.toml

@@ -1,5 +1,3 @@
-# I used OpenAI Codex for assistance with coding, testing and documentation.
-
 import streamlit as st
 import json
 import os

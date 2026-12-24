@@ -1,12 +1,10 @@
 # How to test Quantum Messenger
 
-Project 7, Superdense Coding Protocol (Beginner)
-
 The entire simulation runs locally. No IBM account, API key or quantum hardware is required. Internet access is needed for the initial package installation.
 
 ## 1. Prepare the environment
 
-Extract the full ZIP into a writable folder. Open a terminal in the directory containing `app.py`, `simulation_worker.py` and `requirements.txt`. Use 64-bit Python 3.12 for the pinned package versions.
+The commands assume a local clone or extracted GitHub download, a terminal in the repository root and 64-bit Python 3.12.
 
 **macOS or Linux**
 
@@ -27,7 +25,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-In the commands below, Windows users can replace `python` with `.\.venv\Scripts\python.exe`. Keep the same terminal open.
+In the commands below, Windows users can replace `python` with `.\.venv\Scripts\python.exe`.
 
 ## 2. Run the five automated checks
 
@@ -43,7 +41,7 @@ A successful run ends with `Ran 5 tests` and `OK`. Streamlit may log a missing S
 | test_gate_order | X then Z and Z then X give equivalent states up to global phase for 11. |
 | test_text | ASCII, Unicode and a zero byte survive the round trip. |
 | test_invalid | The protocol rejects invalid bits and empty text. |
-| test_app | Consecutive submissions, pair selection and the empty-input prompt work in Streamlit. |
+| test_app | Consecutive messages, pair selection and the empty-input prompt work in Streamlit. |
 
 ## 3. Inspect the running application
 
@@ -82,4 +80,4 @@ The 1,024 shots in the matrix come from four separate inputs. Each app message u
 
 - If an import fails, check `python --version` and rerun the install command with the same interpreter used to launch Streamlit.
 - If port 8501 is occupied, use `python -m streamlit run app.py --server.port 8502`.
-- If the simulation worker is missing, extract the entire archive again. The app requires both Python modules in the same directory as `app.py`.
+- If the simulation worker is missing, extract the entire archive again. The files `simulation_worker.py` and `superdense_coding.py` belong alongside `app.py`.

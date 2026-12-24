@@ -2,11 +2,11 @@
 
 Quantum Messenger demonstrates **superdense coding** with a Streamlit app and a [Jupyter notebook](quantum_messenger.ipynb). Each transmitted qubit communicates two classical bits when the sender and receiver already share an entangled pair.
 
-The app converts text to UTF-8, simulates the transmission in Qiskit Aer and reconstructs the message from measurement results. Select any two-bit pair to inspect its circuit and histogram.
+The app converts text to UTF-8, simulates the transmission in Qiskit Aer and reconstructs the message from measurement results. Each two-bit pair has its own circuit diagram and measurement histogram.
 
 ## Run locally
 
-Use Python 3.12. The simulation runs locally without an IBM account or quantum hardware.
+The app runs on Python 3.12 without an IBM account or quantum hardware. The commands below use macOS or Linux.
 
 ```sh
 git clone https://github.com/gauzycoder/quantum-messenger.git
@@ -17,7 +17,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-The [testing guide](TESTING.md) includes Windows setup, expected outputs and notebook instructions. Run the automated checks with `python -m unittest -v test_messenger`.
+The [testing guide](TESTING.md) includes Windows setup, expected outputs and notebook instructions. The automated checks run with `python -m unittest -v test_messenger`.
 
 ## How the protocol works
 
@@ -47,6 +47,6 @@ These figures describe an ideal simulation. The transmission count excludes enta
 
 ## Implementation notes
 
-The [protocol module](superdense_coding.py) implements the circuit and text conversion. The [Streamlit app](app.py) runs Qiskit in a [separate process](simulation_worker.py) to prevent crashes during repeated submissions.
+The [protocol module](superdense_coding.py) implements the circuit and text conversion. The [Streamlit app](app.py) runs Qiskit in a [separate process](simulation_worker.py) to prevent crashes during repeated messages.
 
-The [tests](test_messenger.py) check bit ordering, Unicode text and consecutive submissions. They also verify that reversing X and Z for `11` changes only the global phase, leaving measurement probabilities unchanged.
+The [tests](test_messenger.py) check bit ordering, Unicode text and consecutive messages. They also verify that reversing X and Z for `11` changes only the global phase, leaving measurement probabilities unchanged.

@@ -1,5 +1,3 @@
-# I used OpenAI Codex for assistance with coding, testing and documentation.
-
 """Superdense coding adapted from the Qiskit Textbook."""
 from qiskit import QuantumCircuit
 from qiskit_aer import AerSimulator
