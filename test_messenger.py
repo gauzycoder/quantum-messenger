@@ -53,3 +53,34 @@ class Protocol(unittest.TestCase):
         app.button[0].click().run()
         self.assertTrue(app.info)
         self.assertFalse(app.metric)
+
+    def test_learning_tabs(self):
+        from pathlib import Path
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout=120).run()
+        self.assertEqual([t.label for t in app.tabs], ["Quantum Messenger", "How It Works", "Learn Quantum Computing"])
+        self.assertIn("01000001", app.code[0].value)
+        app.text_input[0].set_value("A🌍")
+        app.button[0].click().run()
+        app.selectbox[1].set_value(1).run()
+        app.radio[0].set_value(3).run()
+        self.assertIn("10001101", app.code[0].value)
+        for gate, label in zip("HZH", "+-1"):
+            app.button(key="gate_"+gate).click().run()
+            self.assertTrue(any(f"|{label}⟩" in m.value for m in app.markdown))
+        app.button(key="sample").click().run()
+        self.assertEqual(sum(app.session_state["samples"]), 100)
+        app.button(key="reset_gate").click().run()
+        self.assertEqual(app.session_state["history"], [])
+        for middle, expected in [("X", "0"), ("Y", "1")]:
+            app.button(key="reset_gate").click().run()
+            for gate in ("H", middle, "H"):
+                app.button(key="gate_"+gate).click().run()
+            self.assertTrue(any(f"|{expected}⟩" in m.value for m in app.markdown))
+        app.radio[-1].set_value("11").run()
+        app.button(key="decode_demo").click().run()
+        self.assertIn("Received 11 in 256", app.success[0].value)
+        app.text_input[0].set_value("A")
+        app.button[0].click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.text[0].value,"A")

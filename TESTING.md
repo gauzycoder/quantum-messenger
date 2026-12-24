@@ -27,13 +27,13 @@ py -3.12 -m venv .venv
 
 In the commands below, Windows users can replace `python` with `.\.venv\Scripts\python.exe`.
 
-## 2. Run the five automated checks
+## 2. Run the six automated checks
 
 ```sh
 python -m unittest -v test_messenger
 ```
 
-A successful run ends with `Ran 5 tests` and `OK`. Streamlit may log a missing ScriptRunContext warning when the test harness starts. The final test status determines whether the checks passed.
+A successful run ends with `Ran 6 tests` and `OK`. Streamlit may log a missing ScriptRunContext warning when the test harness starts. The final test status determines whether the checks passed.
 
 | Test | Pass condition |
 | --- | --- |
@@ -42,6 +42,7 @@ A successful run ends with `Ran 5 tests` and `OK`. Streamlit may log a missing S
 | test_text | ASCII, Unicode and a zero byte survive the round trip. |
 | test_invalid | The protocol rejects invalid bits and empty text. |
 | test_app | Consecutive messages, pair selection and the empty-input prompt work in Streamlit. |
+| test_learning_tabs | The byte selector handles Unicode, the gate explorer distinguishes X and Y, and the decoder recovers 11. |
 
 ## 3. Inspect the running application
 
@@ -57,7 +58,9 @@ Open the local URL printed in the terminal. Enter each message exactly as shown,
 | `skydive` | 56 | 28 | 100.0% |
 | `ravi kiran` | 80 | 40 | 100.0% |
 
-For `ravi kiran`, use **Position in the message** to inspect the first four pairs. The first letter, `r`, has the byte value `01110010`. Each histogram should have one bar of 256 shots at the matching outcome.
+In **How It Works**, select the first letter of `ravi kiran`. Its byte should read `01110010`. In **Learn Quantum Computing**, reset to 0 and press H. Both probabilities should be 50%. Press Z and then H. The probability of 1 should now be 100%.
+
+Back in **Quantum Messenger**, use **Position in the message** to inspect the first four pairs. The first letter, `r`, has the byte value `01110010`. Each histogram should have one bar of 256 shots at the matching outcome.
 
 | Pair | Input and measured output | Encoding on q1 |
 | --- | --- | --- |

@@ -4,6 +4,16 @@ Quantum Messenger demonstrates **superdense coding** with a Streamlit app and a 
 
 The app converts text to UTF-8, simulates the transmission in Qiskit Aer and reconstructs the message from measurement results. Each two-bit pair has its own circuit diagram and measurement histogram.
 
+## Explore the three tabs
+
+| Tab | What to try |
+| --- | --- |
+| [Quantum Messenger](screenshots/test.jpg) | Send a message and inspect the circuit for any pair of bits. |
+| [How It Works](screenshots/how-it-works.jpg) | Select a character to trace its UTF-8 bytes, encoding gates and measured output. |
+| [Learn Quantum Computing](screenshots/learn-quantum.jpg) | Apply H twice, then compare with H, Z, H. The gate explorer shows how phase affects the result. |
+
+The gate explorer samples single-qubit probabilities. The message simulator and two-bit decoder run Qiskit Aer circuits.
+
 ## Run locally
 
 The app runs on Python 3.12 without an IBM account or quantum hardware. The commands below use macOS or Linux.
